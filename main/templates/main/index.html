@@ -1,0 +1,82 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+{% if not result %}
+
+<form action="" method="post">
+    {% csrf_token %}
+    <label>Enter {{category}} to convert</label>
+    <br>
+    <input type="text" name="value">
+    <br>
+    <label>Unit to convert from</label>
+    <br>
+    {% if category == 'length' %}
+    <select name="length1" id="length">
+        <option value="millimeter">millimeter</option>
+        <option value="centimeter">centimeter</option>
+        <option value="meter">meter</option>
+        <option value="kilometer">kilometer</option>
+        <option value="inch">inch</option>
+        <option value="foot">foot</option>
+        <option value="yard">yard</option>
+        <option value="mile">mile</option>
+    </select>
+    {% endif %}
+    {% if category == 'weight' %}
+    <select name="weight1" id="weight">
+        <option value="milligram">milligram</option>
+        <option value="gram">gram</option>
+        <option value="kilogram">kilogram</option>
+        <option value="ounce">ounce</option>
+        <option value="pound">pound</option>
+    </select>
+    {% endif %}
+    {% if category == 'temp' %}
+    <select name="temp1" id="temperature">
+        <option value="celsius">Celsius</option>
+        <option value="fahrenheit">Fahrenheit</option>
+        <option value="kelvin">Kelvin</option>
+    </select>
+    {% endif %}
+    <br>
+    <label>Unit to convert to</label>
+    <br>
+    {% if category == 'length' %}
+    <select name="length2" id="length">
+        <option value="millimeter">millimeter</option>
+        <option value="centimeter">centimeter</option>
+        <option value="meter">meter</option>
+        <option value="kilometer">kilometer</option>
+        <option value="inch">inch</option>
+        <option value="foot">foot</option>
+        <option value="yard">yard</option>
+        <option value="mile">mile</option>
+    </select>
+    {% endif %}
+    {% if category == 'weight' %}
+    <select name="weight2" id="weight">
+        <option value="milligram">milligram</option>
+        <option value="gram">gram</option>
+        <option value="kilogram">kilogram</option>
+        <option value="ounce">ounce</option>
+        <option value="pound">pound</option>
+    </select>
+    {% endif %}
+    {% if category == 'temp' %}
+    <select name="temp2" id="temperature">
+        <option value="celsius">Celsius</option>
+        <option value="fahrenheit">Fahrenheit</option>
+        <option value="kelvin">Kelvin</option>
+    </select>
+    {% endif %}
+    <br><br>
+    <input type="submit" value="Convert">
+</form>
+{% endif %}
+
+{% if result %}
+<h1>{{result}}</h1>
+{% endif %}
+{% endblock content %}
